@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Mi Negrita Hermosa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose-deep: #c41e3a;
+            --rose-medium: #e63958;
+            --rose-light: #ff6b8a;
+            --rose-pale: #ffd1dc;
+            --gold: #d4a373;
+            --gold-light: #f0d9b5;
+            --cream: #fef9f3;
+            --text-dark: #2d2d2d;
+            --text-soft: #5a5a5a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">💕</text></svg>') 16 16, auto;
+        }
+
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background:
+                    radial-gradient(ellipse at 30% 20%, rgba(255, 107, 138, 0.15) 0%, transparent 50%),
+                    radial-gradient(ellipse at 70% 80%, rgba(212, 163, 115, 0.1) 0%, transparent 50%),
+                    linear-gradient(180deg, #fff5f7 0%, var(--cream) 50%, #fff0f3 100%);
+            z-index: 1000;
+            transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .intro-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        .petal {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: var(--rose-pale);
+            border-radius: 150% 0 150% 0;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 999;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .envelope-container {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 380px;
+            height: 260px;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--rose-medium) 0%, var(--rose-deep) 100%);
+            border-radius: 12px;
+            box-shadow:
+                    0 25px 50px rgba(196, 30, 58, 0.3),
+                    0 10px 20px rgba(0, 0, 0, 0.1),
+                    inset 0 2px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        .envelope-body::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(135deg, var(--rose-light) 0%, var(--rose-medium) 100%);
+            border-radius: 0 0 12px 12px;
+            clip-path: polygon(0 40%, 50% 0, 100% 40%, 100% 100%, 0 100%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, var(--rose-deep) 0%, #a01830 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            transform-origin: top center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-flap::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            background: radial-gradient(circle at 30% 30%, #d4a373 0%, #a67c52 50%, #8b5a2b 100%);
+            border-radius: 50%;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow:
+                    0 4px 15px rgba(139, 90, 43, 0.5),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                    inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+            animation: sealPulse 2s ease-in-out infinite;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .envelope.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        }
+
+        .letter-preview {
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 70%;
+            background: linear-gradient(180deg, #fff 0%, #fef9f3 100%);
+            border-radius: 8px;
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .letter-preview span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4em;
+            color: var(--rose-deep);
+            text-align: center;
+        }
+
+        .envelope.open .letter-preview {
+            transform: translateX(-50%) translateY(-80px);
+        }
+
+        .click-hint {
+            margin-top: 40px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1em;
+            color: var(--rose-medium);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .click-hint .arrow {
+            font-size: 1.5em;
+            animation: point 1s ease-in-out infinite;
+        }
+
+        @keyframes point {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .main-content {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease 0.5s;
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header con título */
+        .love-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .love-header::before,
+        .love-header::after {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            font-size: 2em;
+            color: var(--rose-pale);
+            animation: floatHeart 3s ease-in-out infinite;
+        }
+
+        .love-header::before {
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .love-header::after {
+            right: 10%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(-50%) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-50%) scale(1.2); opacity: 1; }
+        }
+
+        .love-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5em, 6vw, 4em);
+            font-weight: 700;
+            color: var(--rose-deep);
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(196, 30, 58, 0.1);
+        }
+
+        .love-header .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: var(--gold);
+        }
+
+        .photo-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 250px;
+            height: 250px;
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -15px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotateGlow 8s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .photo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--cream);
+            overflow: hidden;
+            border: 5px solid white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .photo-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            font-size: 3em;
+        }
+
+        .photo-placeholder-text {
+            font-family: 'Dancing Script', cursive;
+            color: var(--rose-medium);
+            font-size: 1.1em;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .heart-game-section {
+            background: linear-gradient(135deg, #fff5f7 0%, #fff 50%, #fef5f0 100%);
+            border-radius: 30px;
+            padding: 50px 30px;
+            margin-bottom: 60px;
+            box-shadow:
+                    0 20px 60px rgba(196, 30, 58, 0.1),
+                    inset 0 0 0 1px rgba(196, 30, 58, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-game-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 138, 0.03) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .game-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: var(--rose-deep);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-instruction {
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-soft);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .game-instruction span {
+            color: var(--rose-medium);
+            font-weight: 600;
+        }
+
+        .game-area {
+            position: relative;
+            height: 400px;
+            background:
+                    radial-gradient(circle at center, rgba(255, 209, 220, 0.2) 0%, transparent 60%);
+            border-radius: 20px;
+            border: 2px dashed var(--rose-pale);
+            margin-bottom: 20px;
+        }
+
+        .character {
+            position: absolute;
+            width: 100px;
+            height: 160px;
+            cursor: grab;
+            transition: filter 0.3s ease;
+            user-select: none;
+            touch-action: none;
+        }
+
+        .character:hover {
+            filter: drop-shadow(0 10px 20px rgba(196, 30, 58, 0.3));
+        }
+
+        .character:active {
+            cursor: grabbing;
+        }
+
+        .character.jose {
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .character.negrita {
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .char-head {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(145deg, #f5d0c5 0%, #e8b4a5 100%);
+            border-radius: 50%;
+            margin: 0 auto 8px;
+            position: relative;
+            box-shadow:
+                    0 4px 10px rgba(0, 0, 0, 0.1),
+                    inset 0 -3px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .char-eyes {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .char-eye {
+            width: 8px;
+            height: 8px;
+            background: #333;
+            border-radius: 50%;
+            position: relative;
+            animation: blink 4s ease-in-out infinite;
+        }
+
+        .char-eye::after {
+            content: '';
+            position: absolute;
+            top: 1px;
+            right: 1px;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        @keyframes blink {
+            0%, 45%, 55%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(0.1); }
+        }
+
+        .char-cheeks {
+            position: absolute;
+            top: 55%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 25px;
+        }
+
+        .char-cheek {
+            width: 10px;
+            height: 6px;
+            background: rgba(255, 150, 150, 0.6);
+            border-radius: 50%;
+        }
+
+        .char-mouth {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            border: 2px solid #c97878;
+            border-top: none;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .char-hair {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 35px;
+            border-radius: 30px 30px 0 0;
+        }
+
+        .jose .char-hair {
+            background: linear-gradient(180deg, #2c1810 0%, #1a0f0a 100%);
+            height: 25px;
+        }
+
+        .negrita .char-hair {
+            background: linear-gradient(180deg, #1a0f0a 0%, #0d0705 100%);
+            height: 40px;
+            width: 65px;
+            top: -10px;
+            border-radius: 35px 35px 0 0;
+        }
+
+        .hair-bow {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 20px;
+        }
+
+        .char-body {
+            width: 50px;
+            height: 65px;
+            margin: 0 auto;
+            border-radius: 25px 25px 20px 20px;
+            position: relative;
+        }
+
+        .jose .char-body {
+            background: linear-gradient(180deg, #4a6fa5 0%, #3a5a8a 100%);
+        }
+
+        .negrita .char-body {
+            background: linear-gradient(180deg, var(--rose-medium) 0%, var(--rose-deep) 100%);
+        }
+
+        .char-arms {
+            position: absolute;
+            top: 10px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .char-arm {
+            width: 15px;
+            height: 40px;
+            background: linear-gradient(180deg, #f5d0c5 0%, #e8b4a5 100%);
+            border-radius: 10px;
+            transform-origin: top center;
+        }
+
+        .arm-left {
+            transform: rotate(30deg) translateX(-15px);
+        }
+
+        .arm-right {
+            transform: rotate(-30deg) translateX(15px);
+        }
+
+        .half-heart {
+            position: absolute;
+            top: -25px;
+            width: 50px;
+            height: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 4px 8px rgba(196, 30, 58, 0.4));
+        }
+
+        .jose .half-heart {
+            right: -10px;
+        }
+
+        .negrita .half-heart {
+            left: -10px;
+        }
+
+        .half-heart svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .complete-heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 120px;
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            filter: drop-shadow(0 15px 30px rgba(196, 30, 58, 0.5));
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .complete-heart.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .love-message-popup {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, calc(-50% + 80px)) scale(0);
+            background: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.2);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.2s;
+            z-index: 101;
+            white-space: nowrap;
+        }
+
+        .love-message-popup.show {
+            transform: translate(-50%, calc(-50% + 80px)) scale(1);
+            opacity: 1;
+        }
+
+        .love-message-popup span {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: var(--rose-deep);
+        }
+
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            animation: particleFloat 1.5s ease-out forwards;
+            z-index: 102;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .union-counter {
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            color: var(--text-soft);
+            font-size: 1em;
+        }
+
+        .union-counter span {
+            color: var(--rose-deep);
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .love-letter {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 60px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-letter::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--rose-deep) 0%, var(--rose-light) 50%, var(--gold) 100%);
+        }
+
+        .love-letter::after {
+            content: '"';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 6em;
+            color: var(--rose-pale);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .letter-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .letter-greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: var(--rose-deep);
+            margin-bottom: 30px;
+        }
+
+        .letter-body {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.15em;
+            line-height: 2;
+            color: var(--text-dark);
+        }
+
+        .letter-body p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .letter-body .highlight {
+            color: var(--rose-medium);
+            font-weight: 600;
+        }
+
+        .letter-signature {
+            text-align: right;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--rose-pale);
+        }
+
+        .letter-signature p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--text-soft);
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .letter-signature .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: var(--rose-deep);
+        }
+
+
+
+        .love-footer {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 209, 220, 0.2) 100%);
+        }
+
+        .footer-hearts {
+            font-size: 2em;
+            margin-bottom: 15px;
+            animation: heartWave 2s ease-in-out infinite;
+        }
+
+        @keyframes heartWave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: var(--rose-deep);
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rose-medium) 0%, var(--rose-deep) 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.5);
+        }
+
+        .music-toggle.playing {
+            animation: musicPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .envelope {
+                width: 320px;
+                height: 220px;
+            }
+
+            .envelope-flap {
+                height: 50%;
+            }
+
+            .wax-seal {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+
+            .letter-preview span {
+                font-size: 1.1em;
+            }
+
+            .click-hint {
+                font-size: 0.95em;
+                margin-top: 30px;
+            }
+
+            .main-content {
+                padding: 40px 15px;
+            }
+
+            .love-header h1 {
+                font-size: 2em;
+            }
+
+            .love-header .date {
+                font-size: 1.2em;
+            }
+
+            .love-header::before,
+            .love-header::after {
+                display: none;
+            }
+
+            .photo-frame {
+                width: 200px;
+                height: 200px;
+            }
+
+            .photo-frame::before {
+                inset: -10px;
+            }
+
+            .heart-game-section {
+                padding: 35px 20px;
+                border-radius: 20px;
+            }
+
+            .game-title {
+                font-size: 1.5em;
+            }
+
+            .game-instruction {
+                font-size: 1em;
+            }
+
+            .game-area {
+                height: 320px;
+            }
+
+            .character {
+                width: 80px;
+                height: 130px;
+            }
+
+            .character.jose {
+                left: 15px;
+            }
+
+            .character.negrita {
+                right: 15px;
+            }
+
+            .char-head {
+                width: 45px;
+                height: 45px;
+            }
+
+            .char-body {
+                width: 40px;
+                height: 55px;
+            }
+
+            .half-heart {
+                width: 40px;
+                height: 40px;
+                top: -20px;
+            }
+
+            .complete-heart {
+                font-size: 80px;
+            }
+
+            .love-message-popup {
+                padding: 10px 20px;
+            }
+
+            .love-message-popup span {
+                font-size: 1.2em;
+            }
+
+            .love-letter {
+                padding: 30px 20px;
+                border-radius: 15px;
+            }
+
+            .love-letter::after {
+                font-size: 4em;
+                top: 15px;
+                left: 15px;
+            }
+
+            .letter-greeting {
+                font-size: 1.6em;
+            }
+
+            .letter-body {
+                font-size: 1.05em;
+                line-height: 1.9;
+            }
+
+            .letter-signature .name {
+                font-size: 2em;
+            }
+
+            .love-footer {
+                padding: 30px 20px;
+            }
+
+            .footer-text {
+                font-size: 1.5em;
+            }
+
+            .music-toggle {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+
+            .wax-seal {
+                width: 50px;
+                height: 50px;
+                font-size: 22px;
+            }
+
+            .letter-preview span {
+                font-size: 1em;
+                padding: 10px;
+            }
+
+            .click-hint {
+                font-size: 0.85em;
+                padding: 0 20px;
+            }
+
+            .love-header {
+                margin-bottom: 40px;
+            }
+
+            .love-header h1 {
+                font-size: 1.6em;
+                padding: 0 10px;
+            }
+
+            .love-header .date {
+                font-size: 1em;
+            }
+
+            .photo-frame {
+                width: 160px;
+                height: 160px;
+            }
+
+            .photo-inner {
+                border-width: 4px;
+            }
+
+            .photo-placeholder {
+                font-size: 2.5em;
+            }
+
+            .photo-placeholder-text {
+                font-size: 0.9em;
+            }
+
+            .heart-game-section {
+                padding: 25px 15px;
+                margin-bottom: 40px;
+            }
+
+            .game-title {
+                font-size: 1.3em;
+            }
+
+            .game-instruction {
+                font-size: 0.9em;
+                margin-bottom: 20px;
+            }
+
+            .game-area {
+                height: 280px;
+                border-radius: 15px;
+            }
+
+            .character {
+                width: 70px;
+                height: 115px;
+            }
+
+            .character.jose {
+                left: 10px;
+            }
+
+            .character.negrita {
+                right: 10px;
+            }
+
+            .char-head {
+                width: 40px;
+                height: 40px;
+            }
+
+            .char-eyes {
+                gap: 10px;
+            }
+
+            .char-eye {
+                width: 6px;
+                height: 6px;
+            }
+
+            .char-body {
+                width: 35px;
+                height: 48px;
+                border-radius: 20px 20px 15px 15px;
+            }
+
+            .char-arm {
+                width: 12px;
+                height: 8px;
+            }
+
+            .half-heart {
+                width: 35px;
+                height: 35px;
+                top: -18px;
+            }
+
+            .jose .half-heart {
+                right: -8px;
+            }
+
+            .negrita .half-heart {
+                left: -8px;
+            }
+
+            .complete-heart {
+                font-size: 60px;
+            }
+
+            .love-message-popup {
+                padding: 8px 15px;
+                border-radius: 20px;
+            }
+
+            .love-message-popup span {
+                font-size: 1em;
+            }
+
+            .union-counter {
+                font-size: 0.9em;
+            }
+
+            .love-letter {
+                padding: 25px 18px;
+                margin-bottom: 40px;
+            }
+
+            .love-letter::before {
+                height: 4px;
+            }
+
+            .love-letter::after {
+                font-size: 3em;
+                top: 10px;
+                left: 10px;
+            }
+
+            .letter-greeting {
+                font-size: 1.4em;
+                margin-bottom: 20px;
+            }
+
+            .letter-body {
+                font-size: 1em;
+                line-height: 1.8;
+            }
+
+            .letter-body p {
+                margin-bottom: 15px;
+            }
+
+            .letter-signature {
+                margin-top: 30px;
+                padding-top: 20px;
+            }
+
+            .letter-signature p {
+                font-size: 1em;
+            }
+
+            .letter-signature .name {
+                font-size: 1.7em;
+            }
+
+            .footer-hearts {
+                font-size: 1.5em;
+            }
+
+            .footer-text {
+                font-size: 1.3em;
+            }
+
+            .music-toggle {
+                width: 45px;
+                height: 45px;
+                bottom: 15px;
+                right: 15px;
+                font-size: 1.2em;
+            }
+
+            .hair-bow {
+                font-size: 16px;
+                top: -3px;
+                right: -3px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .envelope {
+                width: 250px;
+                height: 170px;
+            }
+
+            .wax-seal {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+
+            .love-header h1 {
+                font-size: 1.4em;
+            }
+
+            .game-area {
+                height: 250px;
+            }
+
+            .character {
+                width: 60px;
+                height: 100px;
+            }
+
+            .char-head {
+                width: 35px;
+                height: 35px;
+            }
+
+            .char-body {
+                width: 30px;
+                height: 42px;
+            }
+
+            .half-heart {
+                width: 30px;
+                height: 30px;
+                top: -15px;
+            }
+
+            .complete-heart {
+                font-size: 50px;
+            }
+
+            .letter-body {
+                font-size: 0.95em;
+            }
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            .intro-screen {
+                padding: 20px;
+            }
+
+            .envelope {
+                width: 280px;
+                height: 190px;
+            }
+
+            .click-hint {
+                margin-top: 20px;
+            }
+
+            .game-area {
+                height: 250px;
+            }
+        }
+
+        .time-counter {
+            gap: 15px;
+        }
+
+        .time-unit {
+            padding: 15px 20px;
+            min-width: 80px;
+        }
+
+        .time-value {
+            font-size: 2.2em;
+        }
+
+    </style>
+</head>
+<body>
+<div class="intro-screen" id="introScreen">
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope" id="envelope">
+            <div class="envelope-body"></div>
+            <div class="letter-preview">
+                <span>Para mi negrita hermosa...</span>
+            </div>
+            <div class="envelope-flap"></div>
+            <div class="wax-seal">💕</div>
+        </div>
+    </div>
+    <div class="click-hint">
+        <span class="arrow">👆</span>
+        Toca el sobre para abrirlo
+        <span class="arrow">👆</span>
+    </div>
+</div>
+
+<main class="main-content" id="mainContent">
+    <header class="love-header">
+        <h1>💕 Para Mi Chiquita Hermosa 💕</h1>
+    </header>
+
+    <section class="photo-section">
+        <div class="photo-frame">
+            <div class="photo-inner">
+                <img src="negrita.jpeg" alt="Mi negrita hermosa">
+            </div>
+        </div>
+    </section>
+
+    <section class="heart-game-section">
+        <h2 class="game-title">✨ Une Nuestros Corazones ✨</h2>
+        <p class="game-instruction">Arrastra las personitas y <span>junta sus corazones</span> para completar el amor</p>
+
+        <div class="game-area" id="gameArea">
+            <div class="character jose" id="charJose">
+                <div class="half-heart">
+                    <svg viewBox="0 0 50 50">
+                        <defs>
+                            <linearGradient id="heartGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff6b8a"/>
+                                <stop offset="100%" style="stop-color:#c41e3a"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M25,10 Q25,0 15,0 Q0,0 0,15 Q0,30 25,45 L25,10 Z" fill="url(#heartGrad1)"/>
+                    </svg>
+                </div>
+                <div class="char-hair"></div>
+                <div class="char-head">
+                    <div class="char-eyes">
+                        <div class="char-eye"></div>
+                        <div class="char-eye"></div>
+                    </div>
+                    <div class="char-cheeks">
+                        <div class="char-cheek"></div>
+                        <div class="char-cheek"></div>
+                    </div>
+                    <div class="char-mouth"></div>
+                </div>
+                <div class="char-body">
+                    <div class="char-arms">
+                        <div class="char-arm arm-left"></div>
+                        <div class="char-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="character negrita" id="charNegrita">
+                <div class="half-heart">
+                    <svg viewBox="0 0 50 50">
+                        <defs>
+                            <linearGradient id="heartGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ff6b8a"/>
+                                <stop offset="100%" style="stop-color:#c41e3a"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M25,10 Q25,0 35,0 Q50,0 50,15 Q50,30 25,45 L25,10 Z" fill="url(#heartGrad2)"/>
+                    </svg>
+                </div>
+                <div class="char-hair">
+                    <span class="hair-bow">🎀</span>
+                </div>
+                <div class="char-head">
+                    <div class="char-eyes">
+                        <div class="char-eye"></div>
+                        <div class="char-eye"></div>
+                    </div>
+                    <div class="char-cheeks">
+                        <div class="char-cheek"></div>
+                        <div class="char-cheek"></div>
+                    </div>
+                    <div class="char-mouth"></div>
+                </div>
+                <div class="char-body">
+                    <div class="char-arms">
+                        <div class="char-arm arm-left"></div>
+                        <div class="char-arm arm-right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="complete-heart" id="completeHeart">❤️</div>
+
+            <div class="love-message-popup" id="loveMessage">
+                <span>¡Nuestro amor es más fuerte! 💕</span>
+            </div>
+        </div>
+
+        <div class="union-counter">
+            Corazones unidos: <span id="unionCount">0</span> veces 💕
+        </div>
+    </section>
+
+    <section class="love-letter">
+        <div class="letter-content">
+            <p class="letter-greeting">Mi blanquita hermosa,</p>
+
+            <div class="letter-body">
+                <p>Hoy cumplimos un mes juntos, y aunque estemos lejos, aunque los kilómetros nos separen, quiero que sepas que <span class="highlight">te siento más cerca que nunca</span>. Cada mensaje tuyo, cada llamada, cada "buenas noches" hace que la distancia se sienta un poquito más corta.</p>
+
+                <p>Sé que a veces soy raro, molestoso, intenso, que te fastidio con mis cosas random y mis momentos de locura xd. Sé que no soy perfecto, que tengo mis días difíciles y que a veces puedo ser complicado. <span class="highlight">Pero te amo más de lo que te imaginas asi con tus patas k huelen a queso y desmaya a los ratones</span>, más de lo que las palabras pueden expresar, más de lo que yo mismo pensé.</p>
+
+                <p>La distancia es dura, no te voy a mentir. Hay días que solo quiero tenerte cerca, abrazarte hasta que se te salga un riñon, verte sonreír en persona y estirarte los cachetes xd . Pero <span class="highlight">prefiero amarte de lejos que no tenerte en mi vida</span>. Porque lo que siento por ti vale cada segundo de espera hasta que llegue el dia de robarte :3 </p>
+
+                <p>Como esas dos personitas de arriba, cada uno lleva una mitad de corazón. Aunque estemos separados, <span class="highlight">cuando pienso en ti o esucho tu vocesita chillona me da paz y eso me gusta</span>. No importa la distancia me das paz y alegria y eso me encanta mi chiquita bonita hermosa preciosa negrita.</p>
+
+                <p>Gracias por aguantarme, por quererme con todo y mis rarezas, por estar ahí aunque sea a través de una pantalla. Eres <span class="highlight">mi negrita hermosa</span>, mi persona favorita, mi razón para sonreír y ir chocando con los postes.</p>
+
+                <p><span class="highlight">Te amo con todo lo que soy. Feliz un mes, mi amol.</span> 💕</p>
+            </div>
+
+            <div class="letter-signature">
+                <p>Con todo mi amor, desde la distancia pero siempre contigo,</p>
+                <span class="name">Tu Viejito UwU ❤️</span>
+                <BR>
+                <span class="name">Psdta -> BAÑATE MI AMORRRRRR!!!!!!! ❤️</span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="love-footer">
+        <div class="footer-hearts">💕💖💕</div>
+        <p class="footer-text">Te amo, mi Blanquita hermosa ❤️</p>
+    </footer>
+</main>
+
+
+
+<script>
+    const introScreen = document.getElementById('introScreen');
+    const envelope = document.getElementById('envelope');
+    const envelopeContainer = document.getElementById('envelopeContainer');
+    const mainContent = document.getElementById('mainContent');
+    const gameArea = document.getElementById('gameArea');
+    const charJose = document.getElementById('charJose');
+    const charNegrita = document.getElementById('charNegrita');
+    const completeHeart = document.getElementById('completeHeart');
+    const loveMessage = document.getElementById('loveMessage');
+    const unionCountEl = document.getElementById('unionCount');
+    const musicToggle = document.getElementById('musicToggle');
+
+    let draggedChar = null;
+    let offsetX = 0;
+    let offsetY = 0;
+    let unionCount = 0;
+    let heartsUnited = false;
+    let isPlaying = false;
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        petal.style.animationDelay = Math.random() * 2 + 's';
+        petal.style.opacity = Math.random() * 0.4 + 0.2;
+        petal.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        const colors = ['#ffd1dc', '#ffb6c1', '#ff69b4', '#ff91a4'];
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        document.body.appendChild(petal);
+
+        setTimeout(() => petal.remove(), 7000);
+    }
+
+    setInterval(createPetal, 800);
+
+    envelopeContainer.addEventListener('click', () => {
+        envelope.classList.add('open');
+
+        setTimeout(() => {
+            introScreen.classList.add('hidden');
+            mainContent.classList.add('visible');
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => createFloatingHeart(), i * 50);
+            }
+        }, 1200);
+    });
+
+    function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.style.cssText = `
+                position: fixed;
+                font-size: ${Math.random() * 20 + 15}px;
+                left: ${Math.random() * 100}vw;
+                bottom: -50px;
+                pointer-events: none;
+                z-index: 9999;
+                animation: floatUp ${Math.random() * 2 + 3}s ease-out forwards;
+            `;
+        heart.textContent = ['💕', '💖', '💗', '❤️', '💓', '💝'][Math.floor(Math.random() * 6)];
+
+        const style = document.createElement('style');
+        style.textContent = `
+                @keyframes floatUp {
+                    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+                    100% { transform: translateY(-100vh) rotate(${Math.random() * 360}deg); opacity: 0; }
+                }
+            `;
+        document.head.appendChild(style);
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+            style.remove();
+        }, 5000);
+    }
+
+    function getDistance(el1, el2) {
+        const rect1 = el1.getBoundingClientRect();
+        const rect2 = el2.getBoundingClientRect();
+        const x1 = rect1.left + rect1.width / 2;
+        const y1 = rect1.top + rect1.height / 2;
+        const x2 = rect2.left + rect2.width / 2;
+        const y2 = rect2.top + rect2.height / 2;
+        return Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
+    }
+
+    function createHeartParticle(x, y) {
+        const particle = document.createElement('div');
+        particle.className = 'heart-particle';
+        particle.textContent = ['💕', '💖', '✨', '💗'][Math.floor(Math.random() * 4)];
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.setProperty('--tx', (Math.random() - 0.5) * 150 + 'px');
+        particle.style.setProperty('--ty', (Math.random() - 0.5) * 150 - 50 + 'px');
+        gameArea.appendChild(particle);
+
+        setTimeout(() => particle.remove(), 1500);
+    }
+
+    function checkProximity() {
+        const distance = getDistance(charJose, charNegrita);
+        const halfHearts = document.querySelectorAll('.half-heart');
+
+        if (distance < 150) {
+            halfHearts.forEach(heart => {
+                const moveAmount = Math.max(0, (150 - distance) / 3);
+                if (heart.closest('.jose')) {
+                    heart.style.transform = `translateX(${moveAmount}px)`;
+                } else {
+                    heart.style.transform = `translateX(-${moveAmount}px)`;
+                }
+            });
+
+            if (distance < 100 && !heartsUnited) {
+                heartsUnited = true;
+                unionCount++;
+                unionCountEl.textContent = unionCount;
+
+                halfHearts.forEach(heart => heart.style.opacity = '0');
+
+                completeHeart.classList.add('show');
+                loveMessage.classList.add('show');
+
+                const messages = [
+                    '¡Nuestro amor es más fuerte! 💕',
+                    '¡Te amo, mi negrita! ❤️',
+                    '¡Juntos somos uno! 💖',
+                    '¡Mi corazón es tuyo! 💗',
+                    '¡Eres mi todo! 💝',
+                    '¡Amor infinito! ✨'
+                ];
+                loveMessage.querySelector('span').textContent = messages[Math.floor(Math.random() * messages.length)];
+
+                const gameRect = gameArea.getBoundingClientRect();
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        createHeartParticle(
+                            gameRect.width / 2 + (Math.random() - 0.5) * 100,
+                            gameRect.height / 2 + (Math.random() - 0.5) * 100
+                        );
+                    }, i * 50);
+                }
+
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(createFloatingHeart, i * 100);
+                }
+            }
+        } else {
+            if (heartsUnited) {
+                heartsUnited = false;
+                completeHeart.classList.remove('show');
+                loveMessage.classList.remove('show');
+                halfHearts.forEach(heart => {
+                    heart.style.opacity = '1';
+                    heart.style.transform = 'translateX(0)';
+                });
+            }
+        }
+    }
+
+    [charJose, charNegrita].forEach(char => {
+        char.addEventListener('mousedown', (e) => {
+            draggedChar = char;
+            const rect = char.getBoundingClientRect();
+            const gameRect = gameArea.getBoundingClientRect();
+            offsetX = e.clientX - rect.left;
+            offsetY = e.clientY - rect.top;
+            char.style.zIndex = '50';
+            char.style.transition = 'none';
+            e.preventDefault();
+        });
+
+        char.addEventListener('touchstart', (e) => {
+            draggedChar = char;
+            const rect = char.getBoundingClientRect();
+            const touch = e.touches[0];
+            offsetX = touch.clientX - rect.left;
+            offsetY = touch.clientY - rect.top;
+            char.style.zIndex = '50';
+            char.style.transition = 'none';
+            e.preventDefault();
+        });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+        if (!draggedChar) return;
+
+        const gameRect = gameArea.getBoundingClientRect();
+        let x = e.clientX - gameRect.left - offsetX;
+        let y = e.clientY - gameRect.top - offsetY;
+
+        x = Math.max(0, Math.min(x, gameRect.width - draggedChar.offsetWidth));
+        y = Math.max(0, Math.min(y, gameRect.height - draggedChar.offsetHeight));
+
+        draggedChar.style.left = x + 'px';
+        draggedChar.style.top = y + 'px';
+        draggedChar.style.right = 'auto';
+        draggedChar.style.transform = 'none';
+
+        checkProximity();
+    });
+
+    document.addEventListener('touchmove', (e) => {
+        if (!draggedChar) return;
+
+        const gameRect = gameArea.getBoundingClientRect();
+        const touch = e.touches[0];
+        let x = touch.clientX - gameRect.left - offsetX;
+        let y = touch.clientY - gameRect.top - offsetY;
+
+        x = Math.max(0, Math.min(x, gameRect.width - draggedChar.offsetWidth));
+        y = Math.max(0, Math.min(y, gameRect.height - draggedChar.offsetHeight));
+
+        draggedChar.style.left = x + 'px';
+        draggedChar.style.top = y + 'px';
+        draggedChar.style.right = 'auto';
+        draggedChar.style.transform = 'none';
+
+        checkProximity();
+        e.preventDefault();
+    });
+
+    document.addEventListener('mouseup', () => {
+        if (draggedChar) {
+            draggedChar.style.zIndex = '10';
+            draggedChar.style.transition = 'filter 0.3s ease';
+            draggedChar = null;
+        }
+    });
+
+    document.addEventListener('touchend', () => {
+        if (draggedChar) {
+            draggedChar.style.zIndex = '10';
+            draggedChar.style.transition = 'filter 0.3s ease';
+            draggedChar = null;
+        }
+    });
+
+    musicToggle.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        musicToggle.classList.toggle('playing', isPlaying);
+        musicToggle.textContent = isPlaying ? '🎶' : '🎵';
+
+    });
+
+</script>
+</body>
+</html>
